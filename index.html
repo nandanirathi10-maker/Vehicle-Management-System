@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Premium Vehicle Service System</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+</head>
+<body>
+
+  <div class="bg-animation"></div>
+
+  <header>
+    <h1>🚘 Vehicle Service Management</h1>
+    <p>Smart Garage & Service Tracking Dashboard</p>
+  </header>
+
+  <div class="dashboard">
+
+    <!-- LEFT -->
+    <div class="left-panel">
+
+      <!-- REQUEST -->
+      <div class="card">
+        <h2><i class="fa-solid fa-car"></i> Service Request</h2>
+
+        <div class="input-group">
+          <input type="text" id="customerName" placeholder="Customer Name">
+          <input type="text" id="vehicleName" placeholder="Vehicle Model">
+          <input type="text" id="serviceType" placeholder="Service Type">
+        </div>
+
+        <button onclick="addRequest()">
+          <i class="fa-solid fa-plus"></i>
+          Add Request
+        </button>
+      </div>
+
+      <!-- TECHNICIAN -->
+      <div class="card">
+        <h2><i class="fa-solid fa-user-gear"></i> Technician Allocation</h2>
+
+        <select id="requestSelect"></select>
+
+        <select id="technician">
+          <option value="Rahul">Rahul</option>
+          <option value="Amit">Amit</option>
+          <option value="Vikram">Vikram</option>
+          <option value="Arjun">Arjun</option>
+        </select>
+
+        <button onclick="assignTechnician()">
+          <i class="fa-solid fa-screwdriver-wrench"></i>
+          Assign Technician
+        </button>
+      </div>
+
+      <!-- BILLING -->
+      <div class="card">
+        <h2><i class="fa-solid fa-file-invoice-dollar"></i> Parts Billing</h2>
+
+        <div class="input-group">
+          <input type="text" id="partName" placeholder="Part Name">
+          <input type="number" id="partPrice" placeholder="Part Price">
+        </div>
+
+        <button onclick="addPart()">
+          <i class="fa-solid fa-cart-plus"></i>
+          Add Part
+        </button>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Part</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+
+          <tbody id="partsTable"></tbody>
+        </table>
+
+        <div class="bill-box">
+          <h3>Total Bill</h3>
+          <span>₹ <span id="totalBill">0</span></span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right-panel">
+
+      <div class="stats-container">
+
+        <div class="stat-card blue">
+          <i class="fa-solid fa-clipboard-list"></i>
+          <h3 id="totalRequests">0</h3>
+          <p>Total Requests</p>
+        </div>
+
+        <div class="stat-card green">
+          <i class="fa-solid fa-user-check"></i>
+          <h3 id="activeServices">0</h3>
+          <p>Active Services</p>
+        </div>
+
+        <div class="stat-card orange">
+          <i class="fa-solid fa-indian-rupee-sign"></i>
+          <h3 id="revenue">0</h3>
+          <p>Total Revenue</p>
+        </div>
+
+      </div>
+
+      <!-- TABLE -->
+      <div class="card table-card">
+
+        <div class="table-header">
+          <h2>Service Requests</h2>
+
+          <input
+            type="text"
+            id="searchBox"
+            placeholder="Search Customer..."
+            onkeyup="searchCustomer()"
+          >
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Vehicle</th>
+              <th>Service</th>
+              <th>Technician</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="requestTable"></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
